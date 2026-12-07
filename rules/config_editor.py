@@ -25,7 +25,7 @@ DEFAULTS = {
     APPS: [],
     SITES: [],
     "neutral_apps": ["loginwindow", "ScreenSaverEngine", "Notification Center", "Spotlight", "Dock"],
-    "idle_seconds": 120,
+    "idle_minutes": 10,
     "pomodoro_work_minutes": 25,
     "pomodoro_break_minutes": 5,
     "pomodoro_rounds": 4,
@@ -67,6 +67,9 @@ def load_config():
                 data = json.loads(text)
             except json.JSONDecodeError as e:
                 raise SystemExit(f"config.json isn't valid JSON ({e}). Fix it, then run again.")
+    if "idle_seconds" in data:   # older config: the idle cutoff used to be in seconds
+        data.setdefault("idle_minutes", max(1, round(data["idle_seconds"] / 60)))
+        del data["idle_seconds"]
     for key, default in DEFAULTS.items():
         data.setdefault(key, copy.deepcopy(default))
     return data
@@ -163,20 +166,20 @@ def choose(title, options, current):
         return options[int(pick) - 1]
     return None
 
-def ask_number(label, current, unit):
-    """Ask for a whole number (at least 1). Returns None if cancelled or invalid."""
+def ask_number(label, current, unit, lowest=1):
+    """Ask for a whole number (at least `lowest`). Returns None if cancelled or invalid."""
     text = input(f"{label} in {unit} (current: {current}, Enter to cancel): ").strip()
-    if text.isdigit() and int(text) >= 1:
+    if text.isdigit() and int(text) >= lowest:
         return int(text)
     if text:
-        print("  Please enter a whole number of 1 or more.")
+        print(f"  Please enter a whole number of {lowest} or more.")
     return None
 
 # (menu label, config key, unit) for every number setting
 NUMBER_SETTINGS = (
     ("Grace period", "grace_seconds", "seconds"),
     ("Repeat interval", "repeat_seconds", "seconds"),
-    ("Idle cutoff", "idle_seconds", "seconds"),
+    ("Mark me idle after", "idle_minutes", "minutes, 0 = never"),
     ("Pomodoro work block", "pomodoro_work_minutes", "minutes"),
     ("Pomodoro break", "pomodoro_break_minutes", "minutes"),
     ("Pomodoro rounds", "pomodoro_rounds", "rounds"),
@@ -284,7 +287,7 @@ def settings_menu():
             key = "persona"
         elif 3 <= n < back:
             label, key, unit = NUMBER_SETTINGS[n - 3]
-            new = ask_number(label, config[key], unit)
+            new = ask_number(label, config[key], unit, lowest=0 if key == "idle_minutes" else 1)
         elif n == back:
             break
         else:

@@ -112,7 +112,7 @@ async function refresh() {
     const inSession = s.session_id !== null;
 
     // Live activity: status text depends on whether a session is running or paused
-    s.paused ? "Paused" : s.monitoring_paused ? "Monitoring paused" : s.status;
+    statusEl.textContent = s.paused ? "Paused" : s.monitoring_paused ? "Monitoring paused" : s.status;
     appEl.textContent = s.app || "—";          // "—" if no app detected
     domainEl.textContent = s.domain || "—";    // "—" if not on a website
     const cam = s.focus_cam || "off";
@@ -138,7 +138,7 @@ async function refresh() {
     monitorButton.textContent = s.monitoring_paused ? "Resume monitoring" : "Pause monitoring";
   } catch (err) {
     // Server unreachable (e.g. main.py was stopped): show it and disable the buttons
-    statusEl.textContent = "Not connected";
+    statusEl.textContent = "Not connected: " + err.message;
     sessionButton.disabled = true;
     pauseButton.disabled = true;
     monitorButton.disabled = true;

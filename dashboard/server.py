@@ -165,7 +165,7 @@ def delete_deadline(deadline_id):
 
 # settings and allowlist
 LIMITS = {   # config key -> (min, max)
-    "grace_seconds": (1, 3600), "repeat_seconds": (1, 3600), "idle_seconds": (1, 3600),
+    "grace_seconds": (1, 3600), "repeat_seconds": (1, 3600), "idle_minutes": (0, 240),
     "pomodoro_work_minutes": (1, 180), "pomodoro_break_minutes": (1, 60),
     "pomodoro_rounds": (1, 12), "low_study_hours": (1, 100),
     "look_away_seconds": (3, 300),

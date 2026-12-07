@@ -33,3 +33,9 @@ def test_summary():
     assert (s["total"], s["focused"], s["distracted"], s["warnings"]) == (80, 60, 10, 1)
     assert round(s["productivity"]) == 86
 
+def test_summary_total_leaves_out_breaks():
+    events = [ev(0, "allowed"), ev(30, "break_start", "lifecycle"), ev(60, "break_end", "lifecycle"),
+              ev(60, "allowed"), ev(90, "stopped", "lifecycle")]
+    s = summarize(events, max_gap=42)
+    assert (s["total"], s["focused"]) == (60, 60)
+

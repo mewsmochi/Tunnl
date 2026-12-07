@@ -102,13 +102,15 @@ def productivity(focused, distracted):
     judged = focused + distracted
     return 100 * focused / judged if judged else None
 
+# Time off the clock: neither paused time nor Pomodoro breaks count toward a session's total
+NOT_SESSION_TIME = ("paused", "break")
 
 def summarize(events, max_gap):
     """Numbers for the end-of-session summary."""
     t = durations(events, max_gap)
     focused, distracted = t.get("allowed", 0.0), t.get("distracting", 0.0)
     return {
-        "total": sum(t.values()),
+        "total": sum(v for status, v in t.items() if status not in NOT_SESSION_TIME),
         "focused": focused,
         "distracted": distracted,
         "productivity": productivity(focused, distracted),

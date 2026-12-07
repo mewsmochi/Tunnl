@@ -63,7 +63,8 @@ def fmt(seconds):
 def current_status(activity):
     status = classify(activity, CONFIG)
     # Idle only overrides allowed/neutral: a video left playing on YouTube still counts as distracting
-    if status != "distracting" and get_idle_seconds() > CONFIG["idle_seconds"]:
+    idle_limit = CONFIG["idle_minutes"] * 60   # 0 turns idle detection off
+    if status != "distracting" and idle_limit and get_idle_seconds() > idle_limit:
         return "idle"
     return status
 
