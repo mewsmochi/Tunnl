@@ -85,7 +85,7 @@ Change these in the Settings tab (applied within about 5 seconds), or edit `conf
 | `look_away_seconds` | how long you can look away before it counts (the grace period then applies on top) |
 | `grace_seconds` | time off the allowlist before the warning |
 | `repeat_seconds` | how often the "still distracted" reminder repeats |
-| `idle_seconds` | no input for this long counts as idle |
+| `idle_minutes` | no keyboard or mouse input for this many minutes counts as idle (`0` turns idle detection off) |
 | `pomodoro_work_minutes`, `pomodoro_break_minutes`, `pomodoro_rounds` | defaults for Pomodoro sessions |
 | `low_study_hours` | weekly hours below which a deadline is flagged |
  
