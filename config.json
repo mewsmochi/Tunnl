@@ -28,7 +28,7 @@
     "Preview",
     "Finder"
   ],
-  "idle_seconds": 120,
+  "idle_minutes": 10,
   "pomodoro_work_minutes": 25,
   "pomodoro_break_minutes": 5,
   "pomodoro_rounds": 4,
